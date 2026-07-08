@@ -1,0 +1,34 @@
+export default function ShowTask() {
+  const tasks = [
+    { id: 10001, name: "Task A", time: "1:09:35 PM 5/30/2023" },
+    { id: 10002, name: "Task B", time: "2:15:20 PM 5/30/2023" },
+    { id: 10003, name: "Task C", time: "3:45:10 PM 5/30/2023" },
+    { id: 10004, name: "Task LC", time: "4:30:00 PM 5/30/2023" }
+  ]; // This would typically come from a state or props
+  return (
+    <>
+      <section className="showTask">
+        <div className="head">
+          <div>
+            <span className="title">Todo</span>
+            <span className="count">0</span>
+          </div>
+          <button className="clearAll">Clear All</button>
+        </div>
+        <ul>
+          {tasks.map((task) => (
+            <li>
+              <p>
+                <span className="name">{task.name}</span>
+                <span className="time">{task.time}</span>
+              </p>
+              <i className="bi bi-pencil-square"></i>
+              <i className="bi bi-trash"></i>
+            </li>
+          ))}
+          ;
+        </ul>
+      </section>
+    </>
+  );
+}
